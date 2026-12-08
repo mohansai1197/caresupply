@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="shell(title, content)">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title th:text="${title} + ' · CareSupply'">CareSupply</title><link rel="stylesheet" th:href="@{/assets/app.css}"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="app-header">
+ <div class="header-inner">
+ <a class="brand" th:href="@{/}"><span class="brand-mark">+</span><span>CareSupply<small>PROCUREMENT WORKSPACE</small></span></a>
+ <div class="workspace"><span class="status-dot"></span> Meridian General Hospital<small>Fictional demonstration hospital</small></div>
+ <div class="account"><span class="avatar" th:text="${#strings.substring(me.displayName,0,1)}">M</span><div><strong th:text="${me.displayName}"></strong><small th:text="${me.role}"></small></div><form th:action="@{/logout}" method="post"><button class="text-button" type="submit">Sign out</button></form></div>
+ </div>
+ <div class="nav-wrap">
+ <nav class="main-nav" aria-label="Main navigation">
+  <a th:href="@{/}" th:classappend="${title == 'Overview'} ? 'active'">Overview</a>
+  <a th:href="@{/requests}" th:classappend="${title == 'Requests'} ? 'active'">Supply requests</a>
+  <a th:if="${staff}" th:href="@{/orders}" th:classappend="${title == 'Purchase orders'} ? 'active'">Purchase orders</a>
+  <a th:if="${staff}" th:href="@{/inventory}" th:classappend="${title == 'Inventory'} ? 'active'">Inventory &amp; batches</a>
+  <a th:if="${canCompare}" th:href="@{/suppliers}" th:classappend="${title == 'Suppliers'} ? 'active'">Suppliers</a>
+  <a th:if="${canFinance}" th:href="@{/invoices}" th:classappend="${title == 'Invoices'} ? 'active'">Invoice matching</a>
+  <a th:if="${staff}" th:href="@{/audit}" th:classappend="${title == 'Activity'} ? 'active'">Activity log</a>
+ </nav>
+ </div>
+</header>
+<div class="page">
+ <header class="topbar"><span>Hospital operations <span class="slash">/</span> <strong th:text="${title}"></strong></span><span class="demo-label">SYNTHETIC DEMO DATA</span></header>
+ <div class="flash" role="status" th:if="${message}" th:text="${message}"></div>
+ <main id="main" th:replace="${content}"></main>
+ <footer>CareSupply · Purchasing decisions stay with your team. <a class="photo-credits" th:href="@{/assets/images/credits.html}">Photo credits</a></footer>
+</div>
+</body></html>

@@ -1,0 +1,12 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<span th:fragment="thumbnail(item)" class="product-thumb">
+ <img th:if="${item.imagePath != null}" th:src="@{${item.imagePath}}" th:alt="${item.name}" width="76" height="76" loading="lazy">
+ <span th:if="${item.imagePath == null}" class="product-placeholder" aria-hidden="true">+</span>
+</span>
+<figure th:fragment="photo(item)" class="product-photo" th:if="${item.imagePath != null}">
+ <img th:src="@{${item.imagePath}}" th:alt="${item.name}" width="200" height="160">
+ <figcaption>Representative photo · <a th:href="@{/assets/images/credits.html}">Credits</a></figcaption>
+</figure>
+</body></html>

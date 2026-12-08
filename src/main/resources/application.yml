@@ -1,0 +1,51 @@
+server:
+  address: 127.0.0.1
+  port: ${PORT:8800}
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        same-site: strict
+spring:
+  application:
+    name: CareSupply
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3317/caresupply}
+    username: ${DB_USER:caresupply}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+  ai:
+    model:
+      chat: ${AI_PROVIDER:none}
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://127.0.0.1:11434}
+      init:
+        pull-model-strategy: never
+      chat:
+        options:
+          model: ${OLLAMA_MODEL:}
+          temperature: 0
+          num-predict: 700
+    retry:
+      max-attempts: 1
+  http:
+    client:
+      connect-timeout: 3s
+      read-timeout: 20s
+app:
+  seed-demo: ${SEED_DEMO:false}
+  demo-password: ${DEMO_PASSWORD:}
+  ai-enabled: ${AI_ENABLED:false}
+logging:
+  level:
+    org.hibernate.orm.deprecation: ERROR

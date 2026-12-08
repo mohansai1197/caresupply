@@ -1,0 +1,12 @@
+<!doctype html><html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: shell('Requests', ~{::main})}"><main id="main">
+<div class="page-heading compact"><div><p class="eyebrow">DEPARTMENT NEEDS</p><h1>Supply requests</h1><p class="muted">Track approvals, existing stock and purchasing from one request.</p></div><a class="button" th:if="${canRequest}" href="#new-request">+ New request</a></div>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>Request / item</th><th>Department</th><th>Requested / issued</th><th>Required by</th><th>Urgency</th><th>Status</th></tr></thead><tbody><tr th:each="r : ${requests}"><td><div class="product-cell"><span th:replace="~{supply-image :: thumbnail(${r.item})}"></span><div><a th:href="@{/requests/{id}(id=${r.id})}" th:text="'REQ-' + ${r.id}"></a><small th:text="${r.item.name}"></small></div></div></td><td th:text="${r.department}"></td><td th:text="${r.quantity} + ' / ' + ${r.issuedQuantity}"></td><td th:text="${r.neededBy}"></td><td th:text="${r.urgency}"></td><td><span class="badge" th:text="${r.status}"></span></td></tr><tr th:if="${#lists.isEmpty(requests)}"><td colspan="6">No requests yet. Create your first request below.</td></tr></tbody></table></div></section>
+<section class="panel" id="new-request" th:if="${canRequest}"><p class="eyebrow">START A WORKFLOW</p><h2>New supply request</h2><p class="muted">Your department is recorded automatically. A different staff member must approve the request.</p>
+<form th:action="@{/requests}" method="post" class="form-grid">
+<label>Supply item<select name="itemId" required><option value="">Choose an item</option><option th:each="i : ${items}" th:value="${i.id}" th:text="${i.name} + ' (' + ${i.unit} + ')'"></option></select></label>
+<label>Quantity<input name="quantity" type="number" min="1" max="1000000" required></label>
+<label>Required by<input name="neededBy" type="date" th:min="${today}" required></label>
+<label>Urgency<select name="urgency"><option value="ROUTINE">Routine</option><option value="URGENT">Urgent</option><option value="CRITICAL">Critical</option></select></label>
+<label class="full">Reason<textarea name="reason" rows="3" maxlength="500" required placeholder="Explain the department's need"></textarea></label>
+<div class="full"><button type="submit">Submit for approval</button></div></form></section>
+</main></html>
